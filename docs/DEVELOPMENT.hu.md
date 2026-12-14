@@ -153,8 +153,9 @@ a commitüzenetek határozzák meg.
 1. A semantic-release elemzi az előző kiadási tag óta bekerült commitokat.
 2. Kiválasztja a legnagyobb szükséges verzióemelést (patch, minor vagy major).
    Ha egyetlen commit sem indokol kiadást, nem publikál új verziót.
-3. A beállított changelog- és Git-bővítmények frissítik és commitolják a
-   `CHANGELOG.md` fájlt.
+3. A beállított kiadási bővítmények frissítik a `CHANGELOG.md` fájlt és,
+   ha használjuk, a `CITATION.cff` fájlt is, majd a kiadási commit részévé
+   teszik őket.
 4. A semantic-release létrehozza a Git taget, például a `v1.4.0`-t.
 5. A GitHub-bővítmény közzéteszi a hozzá tartozó GitHub Release-t.
 
@@ -165,7 +166,7 @@ alapértelmezés szerint a `v1.0.0` verziót eredményezi. A privát Node-eszkö
 Az ezt a folyamatot alkalmazó projektekben a változtatások leírását a
 Conventional Commits üzenetekben rögzítjük. A változásnapló, a tag és a
 kiadási jegyzetek automatikusan készülnek. A sikeres kiadás után a generált
-változásnaplót tartalmazó kiadási commitot a `develop` ágba is visszajuttatjuk.
+kiadási fájlokat tartalmazó commitot a `develop` ágba is visszajuttatjuk.
 
 ---
 
@@ -187,12 +188,12 @@ env:
 
 A GitHub minden workflow-futáshoz biztosít egy tokent. A kiadási feladatnak
 `contents: write` jogosultságra van szüksége a tagek és kiadások létrehozásához,
-valamint a változásnapló commitjának feltöltéséhez. Ha az issue- és a
+valamint a kiadási commit feltöltéséhez. Ha az issue- és a
 pull request-megjegyzések engedélyezettek, a megfelelő írási jogok is
 szükségesek.
 
 Az ágvédelemnek és a tároló szabályainak lehetővé kell tenniük a kiadási bot
-által generált változásnapló-commit feltöltését a `main` ágra. Ellenőrizd ezt
+által generált kiadási commit feltöltését a `main` ágra. Ellenőrizd ezt
 az új projekt beállításakor. Ha a beolvasztás után a kiadás sikertelen, az
 újrapróbálkozás előtt vizsgáld meg a workflow naplóját, és ellenőrizd,
 létrejött-e már a kiadási commit, a tag és a GitHub Release.
@@ -211,6 +212,33 @@ npm run release -- --dry-run
 A dry run megmutatja a várható verziót és a kiadási jegyzeteket, kiadás
 publikálása nélkül. Eközben ellenőrizheti a Git push jogosultságát és a
 beállított bővítmények előfeltételeit.
+
+---
+
+## 📄 7. Projektfájlok karbantartása
+
+Az alábbi táblázat meghatározza a kiegészítő projektfájlok karbantartási módját.
+A fájlok szerepét és az elsődleges feladatnyilvántartó kiválasztását a
+[Projekt életciklusok és gyakorlatok útmutatója](../PRACTICES.hu.md) ismerteti.
+
+| Fájl | Karbantartás módja |
+| --- | --- |
+| [`AUTHORS.md`](../AUTHORS.md) | Kézi |
+| [`CONTRIBUTORS.md`](../CONTRIBUTORS.md) | [All Contributors](https://allcontributors.org/en/) |
+| [`ACKNOWLEDGEMENTS.md`](../ACKNOWLEDGEMENTS.md) | Kézi |
+| [`TODO.md`](../TODO.md) | Kézi |
+| [`CITATION.cff`](../CITATION.cff) | semantic-release (verziószám és kiadási dátum); egyéb metaadatok kézzel |
+
+Az All Contributors eszközt a `CONTRIBUTORS.md` frissítésére, valamint a
+kódhoz kapcsolódó és egyéb hozzájárulások nyilvántartására állítjuk be.
+
+Ha használjuk a `CITATION.cff` fájlt, a semantic-release frissíti a `version`
+és a `date-released` mezőit, ellenőrzi a fájl szabványosságát, majd a
+`CHANGELOG.md` fájllal együtt a kiadási commit részévé teszi. A többi
+hivatkozási metaadatot kézzel kell karbantartani.
+
+Az All Contributors integrációja és a hivatkozási fájl frissítése tervezett;
+használatuk előtt be kell állítani és tesztelni őket.
 
 ---
 

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: "Mukli"
+    given-names: "Krisztián"
+    email: krisztianmukli@mukli.hu
+title: "Repository template"
+version: 1.0.0
+date-released: 2026-12-14
+abstract: "Abstract description"
+keywords:
+  - "keyword1"
+  - "keyword2"
+license: MIT
+repository-code: "https://github.com/krisztianmukli/repo-template"
+url: "https://github.com/krisztianmukli/repo-template"

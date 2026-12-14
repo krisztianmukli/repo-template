@@ -33,6 +33,7 @@ repositories and make that lifecycle clear to everyone who interacts with them.
 - [Release cadence](#-release-cadence)
 - [Support policy for unsupported versions of languages and frameworks](#-support-policy-for-unsupported-versions-of-languages-and-frameworks)
 - [Community health files](#-community-health-files)
+    - [Additional project files](#-additional-project-files)
 - [Automation](#-automation)
 - [Credits](#-credits)
 
@@ -416,6 +417,33 @@ The following files belong in each project's own repository:
 
 Documentation for **experimental** and **archived** repositories may be
 incomplete. We provide a license for code we publish as open source.
+
+### 📄 Additional project files
+
+The `repo-template` also contains the following supplementary files.
+When starting a new project, review their contents and adapt them to
+the project.
+
+- [`AUTHORS.md`](AUTHORS.md) – lists the original authors and principal
+  creators of the project.
+- [`CONTRIBUTORS.md`](CONTRIBUTORS.md) – records additional contributors,
+  including people who contribute code, documentation, translations,
+  testing, or bug reports.
+- [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) – acknowledges external
+  assistance, inspiration, and sources that contributed to the project.
+  Preserve the existing attributions in documentation and code.
+- [`TODO.md`](TODO.md) – a local, version-controlled task list. The project
+  can choose this file or a tool such as GitHub Issues and Projects as its
+  primary task tracker. Keep the current status of each task in one primary
+  tracker and refer to it from other places where necessary.
+- [`CITATION.cff`](CITATION.cff) – machine-readable bibliographic information
+  for citing the project. GitHub provides citation options based on this
+  file. When creating a new project, update the title, authors, repository
+  URL, and license. The version and release date are optional. If included,
+  keep them up to date for every release.
+
+The three authorship and acknowledgement documents are part of the shared
+template. Each project decides whether to use TODO and CITATION.
 
 ## 🤖 Automation
 

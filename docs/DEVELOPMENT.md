@@ -145,7 +145,8 @@ GitHub. The version is derived from Git tags and commit messages.
 1. semantic-release analyzes commits since the last release tag.
 2. It selects the highest required version increase (patch, minor, or major).
    If no commit requires a release, no new version is published.
-3. The configured changelog and Git plugins update `CHANGELOG.md` and commit it.
+3. The configured release plugins update `CHANGELOG.md` and, when used,
+   `CITATION.cff`, and include them in the release commit.
 4. semantic-release creates a Git tag, such as `v1.4.0`.
 5. The GitHub plugin publishes the corresponding GitHub Release.
 
@@ -156,7 +157,7 @@ private Node tooling package does not set the project version.
 For projects using this workflow, keep the change descriptions in their
 Conventional Commits messages. The changelog, tag, and release notes are
 generated automatically. After a successful release, bring the release
-commit containing the generated changelog back into `develop`.
+commit containing the generated release files back into `develop`.
 
 ---
 
@@ -177,12 +178,12 @@ env:
 ```
 
 GitHub provides this token for each workflow run. The release job requires
-`contents: write` to create tags and releases and push the changelog commit.
+`contents: write` to create tags and releases and push the release commit.
 If issue and pull request comments are enabled, the job needs the corresponding
 write permissions as well.
 
 Branch protection and repository rules must allow the release bot to push its
-generated changelog commit to `main`. Verify this when configuring a new
+generated release commit to `main`. Verify this when configuring a new
 project. If a release fails after merging, inspect the workflow log and check
 whether the release commit, tag, and GitHub Release already exist before
 retrying.
@@ -201,6 +202,33 @@ npm run release -- --dry-run
 Dry-run mode previews the version and release notes without publishing a
 release. It may still verify Git push authorization and the configured
 plugins' prerequisites.
+
+---
+
+## 📄 7. Maintaining project files
+
+The following table defines how the supplementary project files are maintained.
+The role of each file and the choice of a primary task tracker are explained
+in [Project Lifecycle and Practices](../PRACTICES.md).
+
+| File | Maintenance method |
+| --- | --- |
+| [`AUTHORS.md`](../AUTHORS.md) | Manually |
+| [`CONTRIBUTORS.md`](../CONTRIBUTORS.md) | [All Contributors](https://allcontributors.org/en/) |
+| [`ACKNOWLEDGEMENTS.md`](../ACKNOWLEDGEMENTS.md) | Manually |
+| [`TODO.md`](../TODO.md) | Manually |
+| [`CITATION.cff`](../CITATION.cff) | semantic-release (version and release date); other metadata manually |
+
+All Contributors will be configured to update `CONTRIBUTORS.md` and record
+both code and non-code contributions.
+
+When `CITATION.cff` is used, semantic-release will update its `version` and
+`date-released` fields and validate the file before including it in the
+release commit alongside `CHANGELOG.md`. The remaining citation metadata
+must be maintained manually.
+
+The All Contributors integration and citation file updates are planned
+and must be configured and tested before use.
 
 ---
 

@@ -35,8 +35,9 @@ velük.
 - [Kiadási gyakoriság](#-kiadási-gyakoriság)
 - [A nyelvek és keretrendszerek nem támogatott verzióinak szabályai](#-a-nyelvek-és-keretrendszerek-nem-támogatott-verzióinak-szabályai)
 - [Közösségi fájlok](#-közösségi-fájlok)
+    - [Kiegészítő projektfájlok](#-kiegészítő-projektfájlok)
 - [Automatizálás](#-automatizálás)
-- [Szerzők](#-szerzők)
+- [Köszönetnyilvánítás](#-köszönetnyilvánítás)
 
 ## 👥 A csapatok felelőssége
 
@@ -477,6 +478,35 @@ A projektek saját tárolójába tartoznak a következő fájlok:
 A **kísérleti** és **archivált** tárolók dokumentációja hiányos lehet.
 Az általunk nyílt forráskódként közzétett kódhoz megadjuk a licencet.
 
+### 📄 Kiegészítő projektfájlok
+
+A `repo-template` az alábbi kiegészítő fájlokat is tartalmazza.
+Új projekt indításakor ellenőrizzük és a projekt adataihoz igazítjuk
+a tartalmukat.
+
+- [`AUTHORS.md`](AUTHORS.md) – a projekt eredeti szerzőit és meghatározó
+  alkotóit sorolja fel.
+- [`CONTRIBUTORS.md`](CONTRIBUTORS.md) – a további közreműködőket tartja
+  nyilván, ideértve a kódhoz, dokumentációhoz, fordításokhoz, teszteléshez
+  és hibabejelentésekhez hozzájárulókat.
+- [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) – a külső szakmai segítség,
+  inspirációk, felhasznált források és az ezekért járó köszönetnyilvánítás
+  helye. A dokumentumok és a kód meglévő forrásmegjelöléseit megőrizzük.
+- [`TODO.md`](TODO.md) – helyi, verziókövetett feladatlista.
+  A projekt dönthet arról, hogy ezt vagy például a GitHub Issues és Projects
+  funkciókat használja elsődleges feladatnyilvántartásként. Egy feladat
+  naprakész állapotát egyetlen elsődleges nyilvántartásban vezetjük, a többi
+  helyről szükség esetén hivatkozunk rá.
+- [`CITATION.cff`](CITATION.cff) – a projekt idézéséhez szükséges,
+  géppel olvasható bibliográfiai adatok. A GitHub a fájl alapján idézési
+  lehetőséget biztosít. Új projekt létrehozásakor aktualizáljuk a címet,
+  a szerzőket, a tároló címét és a licencet. A verzió és a kiadási dátum
+  megadása opcionális, ezek használatakor gondoskodunk a kiadásonkénti
+  frissítésükről.
+
+A három szerzői és köszönetnyilvánítási dokumentum a közös sablon része.
+A TODO és a CITATION tényleges használatáról az adott projekt dönt.
+
 ## 🤖 Automatizálás
 
 Arra törekszünk, hogy a lehető legtöbb folyamatot automatizáljuk. Célunk, hogy
@@ -494,7 +524,7 @@ következőket:
   PR-okat a megfelelő állapotokhoz társítják és mozgatják az adott táblában, de
   lehetnek privát táblák és tárolóhelyek is.
 
-## ✒ Szerzők
+## ✒ Köszönetnyilvánítás
 
 *Az ebben a dokumentumban szereplő kijelentések ötleteinek és kifejezéseinek
 nagy része a következő közösségek munkáján alapul, vagy azok inspirálták őket:*
