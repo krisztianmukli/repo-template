@@ -159,14 +159,90 @@ Conventional Commits messages. The changelog, tag, and release notes are
 generated automatically. After a successful release, bring the release
 commit containing the generated release files back into `develop`.
 
+### Example: merge a feature locally and open a release PR
+
+After cloning a repository created from the template, start `develop` from
+the initial commit on `main` if the `develop` branch does not exist yet.
+Create a feature branch for the initial project setup.
+
+```bash
+git switch -c develop main
+git push -u origin develop
+git switch -c feature/project-setup
+```
+
+Adapt the template metadata to the project. Make a separate commit for each
+logical change. For example, after updating the README and citation metadata:
+
+```bash
+git add -- README.md CITATION.cff
+git commit -m "docs: personalize project metadata"
+git switch develop
+git merge --no-ff feature/project-setup
+git push origin develop
+```
+
+Use the same local merge process for the first working feature, for example
+a feature with the commit `feat: add the first command`. With the default
+release rules, setup commits such as `docs:` and `chore:` stay on `develop`
+until there is a release-worthy change to include.
+
+When `develop` is ready for release, open a pull request on GitHub with
+`develop` as the source branch and `main` as the target. Describe what the
+release adds and why it is ready. Once the `Checks` job passes, select
+**Create a merge commit** to preserve the `--no-ff` history.
+
+The update to `main` runs `Checks` again. The release job starts after
+those checks pass. If semantic-release finds a release-worthy change and
+there is no previous release tag, it publishes `v1.0.0` by default.
+After a successful release, fetch the updated `origin/main` and merge it
+back into `develop` with `--no-ff`.
+
+### Example: contribute from a fork
+
+To contribute to a project created from the template, fork the project
+repository on GitHub. In this example, `maintainer/example-project` is the
+original project and `alice/example-project` is the contributor's fork.
+
+In a clone of the fork, the remote names have these roles.
+
+- `origin` points to the fork. Push the feature branch there.
+- `upstream` points to the original project. Fetch `develop` from there.
+
+```bash
+git clone https://github.com/alice/example-project.git
+cd example-project
+git remote add upstream https://github.com/maintainer/example-project.git
+git fetch upstream
+git switch --no-track -c feature/usage-example upstream/develop
+```
+
+After adding a usage example to `README.md`, commit the change locally and
+push the feature branch to the fork.
+
+```bash
+git add -- README.md
+git commit -m "docs: add a usage example"
+git push -u origin feature/usage-example
+```
+
+Open a pull request on GitHub. Set the **base repository and branch** to
+`maintainer/example-project:develop` and the **head fork and compare branch**
+to `alice/example-project:feature/usage-example`.
+
+After review and successful checks, the maintainer selects
+**Create a merge commit** to merge the PR into `develop`. A later
+`develop → main` PR follows the release process described above.
+
 ---
 
 ## ☁️ 5. GitHub Actions release workflow
 
-The pipeline is defined in [release.yml](../.github/workflows/release.yml) and
-is triggered by a push to `main`. The release requires successful
-project-specific checks, full Git history and release tags, and a working
-semantic-release configuration.
+The workflow in [release.yml](../.github/workflows/release.yml) runs `Checks`
+for pull requests targeting `develop` or `main` and for pushes to `main`.
+The release job runs on `main` pushes after successful checks. It requires
+full Git history, any existing release tags, and a working semantic-release
+configuration.
 
 ### 🔐 About the GITHUB_TOKEN
 

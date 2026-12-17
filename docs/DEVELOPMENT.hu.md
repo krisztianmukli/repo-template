@@ -168,14 +168,93 @@ Conventional Commits üzenetekben rögzítjük. A változásnapló, a tag és a
 kiadási jegyzetek automatikusan készülnek. A sikeres kiadás után a generált
 kiadási fájlokat tartalmazó commitot a `develop` ágba is visszajuttatjuk.
 
+### Példa helyi feature-beolvasztásra és kiadási PR-re
+
+A sablonból létrehozott repó klónozása után indítsd a `develop` ágat a `main`
+első commitjából, ha még nem létezik. A kezdeti projektbeállításokhoz hozz
+létre egy feature ágat.
+
+```bash
+git switch -c develop main
+git push -u origin develop
+git switch -c feature/project-setup
+```
+
+Igazítsd a sablon metaadatait a projekthez. Minden logikai egységet külön
+commitban rögzíts. A README és a hivatkozási
+metaadatok frissítése után például így járhatsz el:
+
+```bash
+git add -- README.md CITATION.cff
+git commit -m "docs: personalize project metadata"
+git switch develop
+git merge --no-ff feature/project-setup
+git push origin develop
+```
+
+Az első működő funkciót ugyanígy olvaszd be helyben. Erre példa a
+`feat: add the first command` commit. Az alapértelmezett kiadási szabályok
+mellett a `docs:` és `chore:` jellegű kezdeti commitok addig maradnak a
+`develop` ágon, amíg lesz kiadást indokló változtatás is.
+
+Amikor a `develop` kiadásra kész, nyiss pull requestet a GitHubon a
+`develop` forráságból a `main` célágba. Írd le, mit ad hozzá a kiadás és
+miért áll készen. A `Checks` job sikeres futása után válaszd a
+**Create a merge commit** lehetőséget, hogy megmaradjon a `--no-ff` előzmény.
+
+A `main` frissítésekor a `Checks` ismét lefut. Sikeres ellenőrzés után
+indul a kiadási job. Ha a semantic-release talál kiadást indokló
+változtatást, és még nincs korábbi kiadási tag, alapértelmezés szerint a
+`v1.0.0` verziót publikálja. A sikeres kiadás után kérd le a friss
+`origin/main` ágat, és `--no-ff` módban olvaszd vissza a `develop` ágba.
+
+### Példa hozzájárulásra saját forkból
+
+Ha egy sablonból létrehozott projekthez járulsz hozzá, a projekt repóját
+forkold a GitHubon. A példában a `maintainer/example-project` az eredeti
+projekt, az `alice/example-project` pedig a hozzájáruló forkja.
+
+A fork helyi klónjában a két távoli tároló eltérő szerepet kap.
+
+- Az `origin` a saját forkodra mutat. Ide töltsd fel a feature ágat.
+- Az `upstream` az eredeti projektre mutat. Innen kérd le a `develop` ágat.
+
+```bash
+git clone https://github.com/alice/example-project.git
+cd example-project
+git remote add upstream https://github.com/maintainer/example-project.git
+git fetch upstream
+git switch --no-track -c feature/usage-example upstream/develop
+```
+
+Miután hozzáadtál egy használati példát a `README.md` fájlhoz, commitold
+helyben a változtatást, majd töltsd fel a feature ágat a saját forkodba.
+
+```bash
+git add -- README.md
+git commit -m "docs: add a usage example"
+git push -u origin feature/usage-example
+```
+
+Nyiss pull requestet a GitHubon. Célrepónak és célágnak (**base repository**
+és **base branch**) a `maintainer/example-project:develop` ágat válaszd.
+Forrásnak (**head fork** és **compare branch**) az
+`alice/example-project:feature/usage-example` ágat add meg.
+
+Az átnézés és a sikeres ellenőrzések után a karbantartó a
+**Create a merge commit** lehetőséggel olvasztja a PR-t a `develop` ágba.
+A későbbi `develop → main` PR a fent leírt kiadási folyamatot követi.
+
 ---
 
 ## ☁️ 5. GitHub Actions kiadási workflow
 
-A kiadási workflow a [release.yml](../.github/workflows/release.yml) fájlban
-található. A `main` ágra történő push indítja el. A kiadáshoz sikeres
-projektspecifikus ellenőrzések, teljes Git-előzmény és kiadási tagek,
-valamint működő semantic-release-konfiguráció szükséges.
+A [release.yml](../.github/workflows/release.yml) workflow a `Checks` jobot
+a `develop` vagy `main` ágat célzó pull requesteknél és a `main` ágra történő
+push esetén futtatja. A kiadási job `main` push után, sikeres ellenőrzéseket
+követően indul. Ehhez teljes Git-előzmény, az esetleges korábbi kiadási tagek
+és működő
+semantic-release-konfiguráció szükséges.
 
 ### 🔐 A GITHUB_TOKEN használata
 
